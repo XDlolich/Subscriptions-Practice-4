@@ -1,0 +1,86 @@
+GET /api/subscriptions  401 (expected 401)
+{
+  "message": "Необходим действующий токен входа."
+}
+POST /api/auth/register  201 (expected 201)
+POST /api/auth/login  200 (expected 200)
+POST /api/auth/register  201 (expected 201)
+POST /api/auth/login  200 (expected 200)
+POST /api/subscriptions  201 (expected 201)
+GET /api/subscriptions  200 (expected 200)
+{
+  "id": 6,
+  "name": "Cinema",
+  "category": "entertainment",
+  "amount": 199,
+  "period": "monthly",
+  "nextPaymentDate": "2026-12-24",
+  "isActive": true
+}
+PUT /api/subscriptions/6  200 (expected 200)
+{
+  "id": 6,
+  "name": "Cinema",
+  "category": "entertainment",
+  "amount": 240.5,
+  "period": "monthly",
+  "nextPaymentDate": "2026-12-24",
+  "isActive": true
+}
+GET /api/subscriptions/6/payments  404 (expected 404)
+{
+  "message": "Подписка не найдена."
+}
+POST /api/subscriptions/6/payments  201 (expected 201)
+{
+  "id": 6,
+  "subscriptionId": 6,
+  "dueDate": "2026-12-24",
+  "paidOn": "2026-12-24",
+  "amount": 240.5,
+  "category": "entertainment"
+}
+POST /api/subscriptions/6/payments  409 (expected 409)
+{
+  "message": "Этот период подписки уже оплачен."
+}
+GET /api/subscriptions/6/payments  200 (expected 200)
+{
+  "id": 6,
+  "subscriptionId": 6,
+  "dueDate": "2026-12-24",
+  "paidOn": "2026-12-24",
+  "amount": 240.5,
+  "category": "entertainment"
+}
+GET /api/reports/expenses?from=2026-12-24&to=2026-12-24  200 (expected 200)
+{
+  "from": "2026-12-24",
+  "to": "2026-12-24",
+  "total": 240.5,
+  "byCategory": [
+    {
+      "category": "entertainment",
+      "amount": 240.5
+    },
+    {
+      "category": "education",
+      "amount": 0
+    },
+    {
+      "category": "other",
+      "amount": 0
+    }
+  ]
+}
+DELETE /api/subscriptions/6  204 (expected 204)
+GET /api/subscriptions  200 (expected 200)
+{
+  "id": 6,
+  "name": "Cinema",
+  "category": "entertainment",
+  "amount": 240.5,
+  "period": "monthly",
+  "nextPaymentDate": "2027-01-24",
+  "isActive": false
+}

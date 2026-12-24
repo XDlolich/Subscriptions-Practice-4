@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.db*
+*.user
+TestResults/
+.iis/
+applicationhost.config

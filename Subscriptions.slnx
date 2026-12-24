@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Subscriptions/Subscriptions.csproj" />
+  <Project Path="IntegrationTests/IntegrationTests.csproj" />
+</Solution>

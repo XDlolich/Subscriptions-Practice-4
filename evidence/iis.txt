@@ -1,0 +1,33 @@
+IIS | 127.0.0.1:5197 | SubscriptionsPractice4
+POST /api/auth/register -> 201 (expected 201)
+POST /api/auth/register -> 201 (expected 201)
+POST /api/auth/login -> 200 (expected 200)
+POST /api/auth/login -> 200 (expected 200)
+POST /api/subscriptions -> 201 (expected 201)
+POST /api/subscriptions -> 201 (expected 201)
+POST /api/subscriptions/2/payments -> 201 (expected 201)
+POST /api/subscriptions/3/payments -> 201 (expected 201)
+POST /api/subscriptions/2/payments -> 409 (expected 409)
+GET /api/subscriptions -> 200 (expected 200)
+PASS | Periods: one month and one year
+GET /api/reports/expenses?from=2026-12-23&to=2026-12-23 -> 200 (expected 200)
+PASS | Total 240.5 | entertainment 240.5 | education 0 | other 0
+GET /api/reports/expenses?from=2026-12-24&to=2026-12-24 -> 200 (expected 200)
+PASS | Total 59.5 | entertainment 0 | education 0 | other 59.5
+GET /api/reports/expenses?from=2026-12-23&to=2026-12-24 -> 200 (expected 200)
+PASS | Total 300 | entertainment 240.5 | education 0 | other 59.5
+GET /api/subscriptions/2/payments -> 404 (expected 404)
+DELETE /api/subscriptions/3 -> 404 (expected 404)
+GET /api/reports/expenses?from=2026-12-23&to=2026-12-24 -> 200 (expected 200)
+PASS | Total 0 | entertainment 0 | education 0 | other 0
+PUT /api/subscriptions/2 -> 200 (expected 200)
+DELETE /api/subscriptions/2 -> 204 (expected 204)
+DELETE /api/subscriptions/2 -> 204 (expected 204)
+POST /api/subscriptions/2/payments -> 409 (expected 409)
+POST /api/auth/login -> 200 (expected 200)
+GET /api/subscriptions/2/payments -> 200 (expected 200)
+PASS | One original payment after cancellation
+GET /api/subscriptions -> 200 (expected 200)
+PASS | Only Cinema cancelled, current tariff 399
+GET /api/reports/expenses?from=2026-12-23&to=2026-12-24 -> 200 (expected 200)
+PASS | Total 300 | entertainment 240.5 | education 0 | other 59.5
